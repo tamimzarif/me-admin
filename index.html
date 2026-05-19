@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <title>Admin — ZTT Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+
+  <!-- ══ LOGIN ══ -->
+  <div id="loginWrap">
+    <div class="login-box">
+      <div class="login-logo"><span>[</span>ZTT<span>]</span></div>
+      <div class="login-sub">Portfolio Admin Panel · v3</div>
+      <div class="login-warn"><i class="fas fa-lock"></i> Restricted Access — Authorised Personnel Only</div>
+      <div class="fg">
+        <label>Username</label>
+        <div class="fi-wrap"><i class="fas fa-user"></i><input type="text" id="aUser" placeholder="admin" autocomplete="username" autofocus/></div>
+      </div>
+      <div class="fg">
+        <label>Password</label>
+        <div class="fi-wrap"><i class="fas fa-lock"></i><input type="password" id="aPass" placeholder="••••••••" autocomplete="current-password"/><button class="eye-btn" id="eyeBtn" type="button" tabindex="-1"><i class="fas fa-eye" id="eyeIco"></i></button></div>
+      </div>
+      <div id="loginErr" class="login-err"></div>
+      <button class="btn-a" id="loginBtn"><i class="fas fa-terminal"></i> Unlock Panel</button>
+    </div>
+  </div>
+
+  <!-- ══ PANEL ══ -->
+  <div id="adminWrap" class="hidden">
+    <aside class="sidebar">
+      <div class="sb-logo"><span>[</span>ZTT<span>]</span></div>
+      <div class="sb-user"><i class="fas fa-user-shield"></i><span id="sbUser">admin</span></div>
+      <nav class="sb-nav">
+        <button class="sb-btn active" data-tab="dashboard"><i class="fas fa-chart-bar"></i>Dashboard</button>
+        <button class="sb-btn" data-tab="skills">         <i class="fas fa-code"></i>Skills</button>
+        <button class="sb-btn" data-tab="ctf">            <i class="fas fa-flag"></i>CTF</button>
+        <button class="sb-btn" data-tab="achievements">   <i class="fas fa-trophy"></i>Achievements</button>
+        <button class="sb-btn" data-tab="courses">        <i class="fas fa-graduation-cap"></i>Courses</button>
+        <button class="sb-btn" data-tab="blog">           <i class="fas fa-blog"></i>Blog Posts</button>
+        <button class="sb-btn" data-tab="feedback">       <i class="fas fa-comments"></i>Feedback <span id="fbBadge" class="badge"></span></button>
+        <button class="sb-btn" data-tab="settings">       <i class="fas fa-cog"></i>Settings</button>
+      </nav>
+      <div class="sb-foot">
+        <button class="sb-btn" id="viewBtn"><i class="fas fa-external-link-alt"></i>View Site</button>
+        <button class="sb-btn danger" id="logoutBtn"><i class="fas fa-sign-out-alt"></i>Logout</button>
+      </div>
+    </aside>
+
+    <main class="am">
+
+      <!-- DASHBOARD -->
+      <section id="tab-dashboard" class="tab active">
+        <div class="tab-h"><h2>Dashboard</h2></div>
+        <div class="dash-stats">
+          <div class="ds-card"><i class="fas fa-code"></i><div><span id="ds-skills">0</span><small>Skills</small></div></div>
+          <div class="ds-card"><i class="fas fa-flag"></i><div><span id="ds-ctf">0</span><small>CTF Entries</small></div></div>
+          <div class="ds-card"><i class="fas fa-trophy"></i><div><span id="ds-ach">0</span><small>Achievements</small></div></div>
+          <div class="ds-card"><i class="fas fa-graduation-cap"></i><div><span id="ds-cr">0</span><small>Courses</small></div></div>
+          <div class="ds-card"><i class="fas fa-blog"></i><div><span id="ds-blog">0</span><small>Blog Posts</small></div></div>
+          <div class="ds-card accent"><i class="fas fa-comments"></i><div><span id="ds-fb">0</span><small>Feedback</small></div></div>
+        </div>
+        <div class="dash-info">
+          <div class="di-card">
+            <h4><i class="fas fa-info-circle"></i> How it works</h4>
+            <p>Every change you make here is saved to <strong>localStorage</strong> instantly. Your portfolio reads localStorage on every page load — so changes appear immediately when you refresh.</p>
+            <p>No file editing, no copy-pasting. Just edit here → refresh your portfolio.</p>
+          </div>
+          <div class="di-card">
+            <h4><i class="fas fa-shield-alt"></i> Security Reminder</h4>
+            <p>Change your admin username and password regularly. Admin panel is at <code>/admin/</code> — consider renaming the folder on your live hosting for extra security.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="tab-skills" class="tab">
+        <div class="tab-h"><h2><i class="fas fa-code"></i> Skills</h2><button class="btn-a sm" id="addSkillBtn"><i class="fas fa-plus"></i>Add Skill</button></div>
+        <div id="skillsList" class="items"></div>
+      </section>
+
+      <!-- CTF -->
+      <section id="tab-ctf" class="tab">
+        <div class="tab-h"><h2><i class="fas fa-flag"></i> CTF & Competitions</h2><button class="btn-a sm" id="addCtfBtn"><i class="fas fa-plus"></i>Add CTF</button></div>
+        <div id="ctfList" class="items"></div>
+      </section>
+
+      <!-- ACHIEVEMENTS -->
+      <section id="tab-achievements" class="tab">
+        <div class="tab-h"><h2><i class="fas fa-trophy"></i> Achievements</h2><button class="btn-a sm" id="addAchBtn"><i class="fas fa-plus"></i>Add Achievement</button></div>
+        <div id="achList" class="items"></div>
+      </section>
+
+      <!-- COURSES -->
+      <section id="tab-courses" class="tab">
+        <div class="tab-h"><h2><i class="fas fa-graduation-cap"></i> Courses</h2><button class="btn-a sm" id="addCourseBtn"><i class="fas fa-plus"></i>Add Course</button></div>
+        <div id="coursesList" class="items"></div>
+      </section>
+
+      <!-- BLOG -->
+      <section id="tab-blog" class="tab">
+        <div class="tab-h"><h2><i class="fas fa-blog"></i> Blog Posts</h2><button class="btn-a sm" id="addBlogBtn"><i class="fas fa-plus"></i>Add Post</button></div>
+        <div class="di-card" style="margin-bottom:1.5rem">
+          <p><i class="fas fa-info-circle" style="color:var(--grn)"></i> Blog posts added here appear in the portfolio preview and blog page. The <strong>Slug</strong> field is the link to the actual post file (e.g. <code>blog/my-post.html</code>).</p>
+        </div>
+        <div id="blogList" class="items"></div>
+      </section>
+
+      <!-- FEEDBACK -->
+      <section id="tab-feedback" class="tab">
+        <div class="tab-h"><h2><i class="fas fa-comments"></i> Contact & Feedback</h2><button class="btn-a sm danger" id="clearFbBtn"><i class="fas fa-trash"></i>Clear All</button></div>
+        <div id="feedbackList" class="items"></div>
+        <div id="fbEmpty" class="empty-msg">No feedback received yet. Messages from your contact form appear here.</div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="tab-settings" class="tab">
+        <div class="tab-h"><h2><i class="fas fa-cog"></i> Settings</h2></div>
+        <div class="settings-grid">
+          <div class="set-card">
+            <h4>Change Username</h4>
+            <div class="fg"><label>New Username</label><input type="text" id="newUser" placeholder="New username"/></div>
+            <button class="btn-a sm" id="saveUserBtn"><i class="fas fa-save"></i>Save Username</button>
+          </div>
+          <div class="set-card">
+            <h4>Change Password</h4>
+            <div class="fg"><label>Current Password</label><input type="password" id="curPass" placeholder="Current password"/></div>
+            <div class="fg"><label>New Password</label><input type="password" id="newPass" placeholder="New password (8+ chars)"/></div>
+            <div class="fg"><label>Confirm New Password</label><input type="password" id="cfmPass" placeholder="Confirm new password"/></div>
+            <button class="btn-a sm" id="savePassBtn"><i class="fas fa-key"></i>Change Password</button>
+          </div>
+          <div class="set-card danger-zone">
+            <h4>Danger Zone</h4>
+            <p>Reset all portfolio content to factory defaults. This cannot be undone.</p>
+            <button class="btn-a sm danger" id="resetBtn"><i class="fas fa-undo"></i>Reset All Content</button>
+          </div>
+          <div class="set-card">
+            <h4>Backup Data</h4>
+            <p>Generate a backup of your current data to save as a file.</p>
+            <button class="btn-a sm" id="genBackupBtn"><i class="fas fa-download"></i>Generate Backup</button>
+            <textarea id="backupOut" class="backup-box" readonly placeholder="Click above to generate..."></textarea>
+            <button class="btn-a sm" id="copyBackupBtn" style="margin-top:.6rem"><i class="fas fa-copy"></i>Copy</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- MODAL -->
+    <div class="modal-bg" id="modal">
+      <div class="modal-bx">
+        <div class="modal-hd"><h3 id="modalTitle">Add</h3><button id="modalClose" aria-label="Close"><i class="fas fa-times"></i></button></div>
+        <div id="modalBody"></div>
+        <div class="modal-ft"><button class="btn-a" id="modalSave"><i class="fas fa-save"></i>Save</button><button class="btn-o" id="modalCancel">Cancel</button></div>
+      </div>
+    </div>
+
+    <div class="toast" id="aToast"></div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
